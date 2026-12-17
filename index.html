@@ -1876,6 +1876,19 @@ window.CARDAPIO_DADOS = {
               </div>
             </div>
 
+            <div class="panel stock-print-settings top-gap">
+              <div class="panel-head">
+                <div>
+                  <h3>📦 Relatório de produtos e estoque</h3>
+                  <p>Imprima todos os produtos cadastrados, separados por categoria, com preço, quantidade e situação do estoque.</p>
+                </div>
+              </div>
+              <div class="stock-print-actions">
+                <button type="button" class="btn btn-primary" id="printProductsStock">▤ Imprimir todos os produtos e estoque</button>
+                <small class="hint">Classificação: Vazio = 0 unidades; Baixo = até o estoque mínimo; Médio = acima do mínimo até 2 vezes o mínimo; Alto = acima de 2 vezes o mínimo.</small>
+              </div>
+            </div>
+
             <div class="two-col">
               <div class="panel">
                 <h3>Dados da sorveteria</h3>
@@ -2162,6 +2175,9 @@ window.CARDAPIO_DADOS = {
         </form>
       </div>
     </div>
+
+    <!-- Relatório de produtos: exibido somente durante a impressão A4 -->
+    <section id="productsStockPrint" aria-hidden="true"></section>
 
     <!-- Área oculta para impressão térmica 58 mm e avisos flutuantes -->
     <div aria-hidden="true" id="receiptPaper"></div>

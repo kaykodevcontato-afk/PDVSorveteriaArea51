@@ -407,6 +407,90 @@ function renderProducts() {
     </tr>`).join('') || emptyRow(6);
 }
 
+// ── RELATÓRIO IMPRESSO: TODOS OS PRODUTOS E SITUAÇÃO DO ESTOQUE ────────────
+function productStockLevel(product) {
+    const stock = Math.max(0, Number(product.stock) || 0);
+    const minimum = Math.max(0, Number(product.minStock) || 0);
+    const reference = minimum > 0 ? minimum : 5;
+    if (stock <= 0) return { label: 'Vazio', key: 'empty' };
+    if (stock <= reference) return { label: 'Baixo', key: 'low' };
+    if (stock <= reference * 2) return { label: 'Médio', key: 'medium' };
+    return { label: 'Alto', key: 'high' };
+}
+
+function printAllProductsStock() {
+    if (!Access.requireOwner()) return;
+    const host = $('productsStockPrint');
+    if (!host) return toast('Área de impressão não encontrada. Atualize o index.html.');
+    const products = [...db.products].sort((a, b) =>
+        String(a.category || 'Geral').localeCompare(String(b.category || 'Geral'), 'pt-BR') ||
+        String(a.name || '').localeCompare(String(b.name || ''), 'pt-BR')
+    );
+    if (!products.length) return toast('Não há produtos cadastrados para imprimir.');
+
+    const groups = new Map();
+    for (const product of products) {
+        const category = String(product.category || 'Geral').trim() || 'Geral';
+        if (!groups.has(category)) groups.set(category, []);
+        groups.get(category).push(product);
+    }
+    const totals = { empty: 0, low: 0, medium: 0, high: 0 };
+    products.forEach(product => totals[productStockLevel(product).key]++);
+    const generatedAt = new Date().toLocaleString('pt-BR');
+    const businessName = db.settings.name || 'Sorveteria';
+    const logo = db.settings.logo ? `<img class="stock-print-logo" src="${esc(db.settings.logo)}" alt="Logo">` : '';
+
+    host.innerHTML = `
+      <header class="stock-print-header">
+        ${logo}
+        <h1>${esc(businessName)}</h1>
+        <h2>Relatório geral de produtos e estoque</h2>
+        <p>Gerado em ${esc(generatedAt)} · ${products.length} produto(s) cadastrado(s)</p>
+      </header>
+      <div class="stock-print-summary">
+        <span><b>${totals.empty}</b> Vazio</span>
+        <span><b>${totals.low}</b> Baixo</span>
+        <span><b>${totals.medium}</b> Médio</span>
+        <span><b>${totals.high}</b> Alto</span>
+      </div>
+      ${[...groups.entries()].map(([category, items]) => `
+        <section class="stock-print-category">
+          <h3>${esc(category)} <small>${items.length} produto(s)</small></h3>
+          <table>
+            <thead><tr><th>Produto</th><th>Código</th><th class="num">Preço</th><th class="num">Estoque</th><th class="num">Mínimo</th><th>Situação</th></tr></thead>
+            <tbody>${items.map(product => {
+                const level = productStockLevel(product);
+                return `<tr>
+                  <td>${esc(product.name)}</td>
+                  <td>${esc(product.code || '—')}</td>
+                  <td class="num">${money(product.price)}</td>
+                  <td class="num">${Number(product.stock) || 0}</td>
+                  <td class="num">${Number(product.minStock) || 0}</td>
+                  <td><span class="stock-print-badge ${level.key}">${level.label}</span></td>
+                </tr>`;
+            }).join('')}</tbody>
+          </table>
+        </section>`).join('')}
+      <footer class="stock-print-footer">Relatório para conferência interna · Dev.Okyak</footer>`;
+
+    document.body.classList.add('printing-stock-report');
+    const cleanup = () => {
+        document.body.classList.remove('printing-stock-report');
+        host.innerHTML = '';
+        window.removeEventListener('afterprint', cleanup);
+    };
+    window.addEventListener('afterprint', cleanup);
+    try {
+        window.print();
+    } catch (error) {
+        cleanup();
+        toast('Não foi possível abrir a impressão: ' + error.message);
+    }
+    setTimeout(() => {
+        if (document.body.classList.contains('printing-stock-report')) cleanup();
+    }, 30000);
+}
+
 function renderServices() {
     $('serviceRows').innerHTML = db.services.map(s => `<tr>
         <td><b>${esc(s.name)}</b></td>
@@ -1863,6 +1947,7 @@ function bind() {
             exportExcelPeriod({ type: 'all', value: '' });
         }
     });
+    $('printProductsStock').addEventListener('click', printAllProductsStock);
 
     $('printCustomerReceipt').addEventListener('click', () => printReceipt(lastReceiptSaleId, 'cliente'));
     $('printStoreReceipt').addEventListener('click', () => printReceipt(lastReceiptSaleId, 'loja'));

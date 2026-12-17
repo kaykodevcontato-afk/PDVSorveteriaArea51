@@ -4092,3 +4092,51 @@ html[data-theme="dark"] .table-order-card-actions .btn-ghost {
 html[data-theme="dark"] .table-wrap {
   border-color: var(--line);
 }
+
+
+/* Relatório geral de produtos e estoque — impressão A4 */
+.stock-print-settings { margin-bottom: 16px; }
+.stock-print-actions { display: grid; justify-items: start; gap: 8px; }
+.stock-print-actions .hint { margin: 0; }
+#productsStockPrint { display: none; }
+.stock-print-header { text-align: center; margin-bottom: 8mm; }
+.stock-print-header h1 { margin: 0 0 2mm; font-size: 18pt; }
+.stock-print-header h2 { margin: 0 0 2mm; font-size: 13pt; }
+.stock-print-header p { margin: 0; font-size: 9pt; color: #444; }
+.stock-print-logo { display: block; max-width: 42mm; max-height: 22mm; object-fit: contain; margin: 0 auto 3mm; }
+.stock-print-summary { display: grid; grid-template-columns: repeat(4,1fr); gap: 3mm; margin: 0 0 7mm; }
+.stock-print-summary span { border: 1px solid #aaa; padding: 3mm; text-align: center; font-size: 9pt; }
+.stock-print-summary b { display: block; font-size: 15pt; }
+.stock-print-category { margin: 0 0 6mm; break-inside: auto; }
+.stock-print-category h3 { font-size: 11pt; margin: 0 0 2mm; padding: 2mm 0; border-bottom: 1.5px solid #333; break-after: avoid; }
+.stock-print-category h3 small { font-size: 8pt; font-weight: 400; margin-left: 2mm; }
+.stock-print-category table { width: 100%; border-collapse: collapse; table-layout: auto; font-size: 8.5pt; }
+.stock-print-category th, .stock-print-category td { border: 1px solid #bbb; padding: 2mm 1.8mm; text-align: left; vertical-align: middle; }
+.stock-print-category th { background: #eee !important; font-weight: 700; }
+.stock-print-category .num { text-align: right; white-space: nowrap; }
+.stock-print-badge { display: inline-block; font-weight: 700; white-space: nowrap; }
+.stock-print-badge.empty { color: #9b1c1c; }
+.stock-print-badge.low { color: #8a4b00; }
+.stock-print-badge.medium { color: #245b9b; }
+.stock-print-badge.high { color: #176b3a; }
+.stock-print-footer { margin-top: 8mm; padding-top: 2mm; border-top: 1px solid #999; text-align: center; font-size: 8pt; }
+@media print {
+  @page { size: A4; margin: 12mm 12mm 14mm; }
+  body.printing-stock-report { background: #fff !important; color: #111 !important; }
+  body.printing-stock-report .shell,
+  body.printing-stock-report #receiptPaper,
+  body.printing-stock-report .toast { display: none !important; }
+  body.printing-stock-report #productsStockPrint {
+    display: block !important; position: static !important; width: 100% !important;
+    color: #111 !important; background: #fff !important; font-size: 9pt !important;
+  }
+  body.printing-stock-report #productsStockPrint * {
+    color: #111 !important; background-color: transparent !important;
+    box-shadow: none !important; text-shadow: none !important;
+  }
+  body.printing-stock-report .stock-print-category h3 { break-after: avoid-page; }
+  body.printing-stock-report .stock-print-category tr { break-inside: avoid; }
+  body.printing-stock-report .stock-print-category thead { display: table-header-group; }
+  body.printing-stock-report .stock-print-category th { background: #eee !important; }
+  body.printing-stock-report .stock-print-badge { font-weight: 800 !important; }
+}
