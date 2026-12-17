@@ -1,0 +1,26 @@
+ATUALIZAÇÃO DE PRODUTOS — DEV.OKYAK
+
+Arquivos incluídos:
+- index.html
+- js/data.js (atualizado)
+- demais módulos JS e css/style.css enviados para esta atualização.
+
+Produtos removidos do cadastro inicial e da migração automática:
+- Picolé Pistache 60 g
+- Super Cremoso - Bombom de Doce de Leite (110 g)
+- Super Cremoso - Leite Trufado (270 ml)
+- Super Cremoso - Napolitano (270 ml)
+- Copo 200 ml
+- Pote 1 litro
+- Pote 500 ml
+- Cascão
+- Casquinha
+
+Ao carregar o sistema, js/data.js também elimina esses cadastros da lista atual de Produtos e Estoque.
+Vendas e comandas antigas permanecem preservadas como histórico; os itens históricos não são reescritos.
+
+IMPORTANTE:
+1. Faça backup completo do sistema e dos dados antes de atualizar.
+2. Substitua os arquivos correspondentes, mantendo a estrutura de pastas.
+3. Não altere a chave localStorage devkayko_sorveteria_v1.
+4. Este pacote contém os arquivos de código enviados nesta conversa, não inclui a pasta assets com as imagens.

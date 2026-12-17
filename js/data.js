@@ -36,9 +36,6 @@ const NEW_CATALOG_PRODUCTS = [
     { name: 'Sorvete 1,5 L - Flocos', category: 'Sorvete Pote 1,5 L', code: 'SP15-04', price: 30, cost: 0, stock: 0, minStock: 5, image: '' },
     { name: 'Sorvete 1,5 L - Nata Goiaba', category: 'Sorvete Pote 1,5 L', code: 'SP15-05', price: 30, cost: 0, stock: 0, minStock: 5, image: '' },
     { name: 'Açaí 900 ml', category: 'Açaí Pote 900 ml', code: 'ACAI-900', price: 27, cost: 0, stock: 0, minStock: 5, image: '' },
-    { name: 'Super Cremoso - Leite Trufado (270 ml)', category: 'Super Cremosos', code: 'SC-01', price: 13, cost: 0, stock: 0, minStock: 5, image: '' },
-    { name: 'Super Cremoso - Napolitano (270 ml)', category: 'Super Cremosos', code: 'SC-02', price: 13, cost: 0, stock: 0, minStock: 5, image: '' },
-    { name: 'Super Cremoso - Bombom de Doce de Leite (110 g)', category: 'Super Cremosos', code: 'SC-03', price: 13, cost: 0, stock: 0, minStock: 5, image: '' },
     { name: 'Sorvete 1 L - Açaí com Leitinho', category: 'Sorvete Pote 1 L', code: 'SP1L-ACAI-LEITINHO', price: 35, cost: 0, stock: 0, minStock: 5, image: '' },
     { name: 'Sorvete 1 L - Pavê', category: 'Sorvete Pote 1 L', code: 'SP1L-01', price: 30, cost: 0, stock: 0, minStock: 5, image: '' },
     { name: 'Sorvete 1 L - Leite Trufado', category: 'Sorvete Pote 1 L', code: 'SP1L-02', price: 30, cost: 0, stock: 0, minStock: 5, image: '' },
@@ -53,7 +50,6 @@ const NEW_CATALOG_PRODUCTS = [
     { name: 'Cobertura Chocolate', category: 'Coberturas', code: 'COB-01', price: 15, cost: 0, stock: 0, minStock: 5, image: '' },
     { name: 'Cobertura Morango', category: 'Coberturas', code: 'COB-02', price: 12, cost: 0, stock: 0, minStock: 5, image: '' },
     { name: 'Cobertura Caramelo', category: 'Coberturas', code: 'COB-03', price: 12, cost: 0, stock: 0, minStock: 5, image: '' },
-    { name: 'Picolé Pistache 60 g', category: 'Picolé Pistache', code: 'PIC-PISTACHE-60', price: 6, cost: 0, stock: 0, minStock: 5, image: '' },
     { name: 'Picolé Especial 60 g - Cookies', category: 'Picolés Especiais', code: 'PIC-ESP-01', price: 7, cost: 0, stock: 0, minStock: 5, image: '' },
     { name: 'Picolé Especial 60 g - Sensação', category: 'Picolés Especiais', code: 'PIC-ESP-02', price: 7, cost: 0, stock: 0, minStock: 5, image: '' },
     { name: 'Picolé Especial 60 g - Chocolate zero açúcar', category: 'Picolés Especiais', code: 'PIC-ESP-03', price: 7, cost: 0, stock: 0, minStock: 5, image: '' },
@@ -85,11 +81,6 @@ const DEFAULT_POPSICLES = [
 ];
 
 const INITIAL_PRODUCTS = [
-    { name: 'Casquinha', category: 'Casquinhas', code: 'CASQ', cost: 0.5, price: 2, stock: 0, minStock: 10 },
-    { name: 'Cascão', category: 'Casquinhas', code: 'CASCAO', cost: 1, price: 3.5, stock: 0, minStock: 10 },
-    { name: 'Copo 200 ml', category: 'Embalagens', code: 'COPO200', cost: 0.35, price: 1, stock: 0, minStock: 20 },
-    { name: 'Pote 500 ml', category: 'Embalagens', code: 'POTE500', cost: 1.5, price: 3, stock: 0, minStock: 10 },
-    { name: 'Pote 1 litro', category: 'Embalagens', code: 'POTE1000', cost: 2.5, price: 5, stock: 0, minStock: 5 },
     ...DEFAULT_POPSICLES,
     ...PREMIUM_PALETAS,
     ...NEW_CATALOG_PRODUCTS
@@ -304,6 +295,29 @@ function normalizeData(data) {
     });
 
     data.products = Array.isArray(data.products) ? data.products : [];
+
+    // Produtos descontinuados a pedido do proprietário.
+    // Remove somente o cadastro do estoque; vendas e comandas antigas mantêm
+    // seus próprios registros históricos e valores já lançados.
+    const removedProductCodes = new Set([
+        'PIC-PISTACHE-60', 'SC-01', 'SC-02', 'SC-03',
+        'CASQ', 'CASCAO', 'COPO200', 'POTE500', 'POTE1000'
+    ]);
+    const removedProductNames = new Set([
+        'picole pistache 60 g',
+        'super cremoso - leite trufado (270 ml)',
+        'super cremoso - napolitano (270 ml)',
+        'super cremoso - bombom de doce de leite (110 g)',
+        'copo 200 ml', 'pote 1 litro', 'pote 500 ml',
+        'cascao', 'casquinha'
+    ]);
+    const normalizeProductName = value => String(value || '')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .toLocaleLowerCase('pt-BR').replace(/\s+/g, ' ').trim();
+    data.products = data.products.filter(product =>
+        !removedProductCodes.has(String(product.code || '').trim().toUpperCase()) &&
+        !removedProductNames.has(normalizeProductName(product.name))
+    );
 
     for (const paleta of PREMIUM_PALETAS) {
         const present = data.products.some(p =>
