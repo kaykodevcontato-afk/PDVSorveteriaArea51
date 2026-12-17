@@ -4140,3 +4140,37 @@ html[data-theme="dark"] .table-wrap {
   body.printing-stock-report .stock-print-category th { background: #eee !important; }
   body.printing-stock-report .stock-print-badge { font-weight: 800 !important; }
 }
+
+/* ── Relatório de produtos e estoque: impressão A4 econômica ── */
+@media print {
+  @page { size: A4 portrait; margin: 7mm 7mm 8mm; }
+  body.printing-stock-report #productsStockPrint {
+    width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important;
+    font-family: Arial, Helvetica, sans-serif !important; font-size: 7.2pt !important; line-height: 1.18 !important;
+  }
+  body.printing-stock-report .stock-print-header { margin: 0 0 3mm !important; padding: 0 0 2mm !important; border-bottom: .5pt solid #777 !important; }
+  body.printing-stock-report .stock-print-logo { max-width: 25mm !important; max-height: 12mm !important; margin: 0 auto 1mm !important; }
+  body.printing-stock-report .stock-print-header h1 { font-size: 12pt !important; line-height: 1.1 !important; margin: 0 0 1mm !important; }
+  body.printing-stock-report .stock-print-header h2 { font-size: 9pt !important; line-height: 1.1 !important; margin: 0 0 1mm !important; }
+  body.printing-stock-report .stock-print-header p { font-size: 7pt !important; margin: 0 !important; }
+  body.printing-stock-report .stock-print-summary { display: grid !important; grid-template-columns: repeat(4,minmax(0,1fr)) !important; gap: 1.5mm !important; margin: 0 0 3mm !important; }
+  body.printing-stock-report .stock-print-summary span { padding: 1mm 1.5mm !important; font-size: 7pt !important; border: .5pt solid #aaa !important; }
+  body.printing-stock-report .stock-print-summary b { display: inline !important; font-size: 8pt !important; margin-right: 1mm !important; }
+  body.printing-stock-report .stock-print-category { margin: 0 0 3mm !important; break-inside: auto !important; page-break-inside: auto !important; }
+  body.printing-stock-report .stock-print-category h3 { font-size: 8pt !important; line-height: 1.15 !important; margin: 0 0 1mm !important; padding: 1mm 1.2mm !important; border-bottom: .8pt solid #555 !important; background: #eee !important; break-after: avoid-page !important; page-break-after: avoid !important; }
+  body.printing-stock-report .stock-print-category h3 small { font-size: 6.8pt !important; }
+  body.printing-stock-report .stock-print-category table { width: 100% !important; border-collapse: collapse !important; table-layout: fixed !important; font-size: 7pt !important; line-height: 1.12 !important; margin: 0 !important; }
+  body.printing-stock-report .stock-print-category th,
+  body.printing-stock-report .stock-print-category td { padding: .85mm 1mm !important; border: .45pt solid #aaa !important; vertical-align: middle !important; overflow-wrap: anywhere !important; }
+  body.printing-stock-report .stock-print-category th { font-size: 6.7pt !important; font-weight: 700 !important; background: #e8e8e8 !important; }
+  body.printing-stock-report .stock-print-category th:nth-child(1), body.printing-stock-report .stock-print-category td:nth-child(1) { width: 34% !important; }
+  body.printing-stock-report .stock-print-category th:nth-child(2), body.printing-stock-report .stock-print-category td:nth-child(2) { width: 19% !important; }
+  body.printing-stock-report .stock-print-category th:nth-child(3), body.printing-stock-report .stock-print-category td:nth-child(3) { width: 12% !important; }
+  body.printing-stock-report .stock-print-category th:nth-child(4), body.printing-stock-report .stock-print-category td:nth-child(4) { width: 10% !important; }
+  body.printing-stock-report .stock-print-category th:nth-child(5), body.printing-stock-report .stock-print-category td:nth-child(5) { width: 10% !important; }
+  body.printing-stock-report .stock-print-category th:nth-child(6), body.printing-stock-report .stock-print-category td:nth-child(6) { width: 15% !important; }
+  body.printing-stock-report .stock-print-category tr { break-inside: avoid !important; page-break-inside: avoid !important; }
+  body.printing-stock-report .stock-print-category thead { display: table-header-group !important; }
+  body.printing-stock-report .stock-print-badge { font-size: 6.6pt !important; font-weight: 700 !important; white-space: nowrap !important; }
+  body.printing-stock-report .stock-print-footer { margin-top: 2mm !important; padding-top: 1mm !important; font-size: 6.5pt !important; }
+}
