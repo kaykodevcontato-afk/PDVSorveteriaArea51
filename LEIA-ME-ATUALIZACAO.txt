@@ -1,30 +1,31 @@
-ATUALIZAÇÃO v1.2.12 — DEV.OKYAK
+ATUALIZAÇÃO — RELATÓRIO A4 ECONÔMICO + PRODUTOS REMOVIDOS + CÓDIGOS PADRONIZADOS
 
-Novidades:
-- Botão Ocultar produtos / Mostrar produtos no catálogo de produtos e complementos.
-- Atendimento por mesas e comandas movido para imediatamente abaixo de Catálogo de produtos e complementos.
-- Lista de mesas/comandas abertas com itens e valores visíveis, em painel de largura total.
-- Editar pedido carrega os itens no carrinho para adicionar, remover ou ajustar; salvar substitui os itens anteriores sem duplicar.
-- Abrir mesa/comanda e enviar o carrinho para o atendimento selecionado.
-- Fechamento segue pelo pagamento normal do caixa; baixa de estoque no fechamento.
+Esta versão mantém o relatório de produtos e estoque com impressão A4 econômica e restaura a regra de remoção dos nove produtos descontinuados do cadastro inicial e da migração automática.
 
-Faça backup completo antes de instalar e preserve a estrutura de pastas. As chaves de armazenamento existentes foram mantidas.
+Produtos removidos do cadastro inicial e da lista atual de Produtos e Estoque:
+- Picolé Pistache 60 g
+- Super Cremoso - Bombom de Doce de Leite (110 g)
+- Super Cremoso - Leite Trufado (270 ml)
+- Super Cremoso - Napolitano (270 ml)
+- Copo 200 ml
+- Pote 1 litro
+- Pote 500 ml
+- Cascão
+- Casquinha
 
+Vendas e comandas antigas permanecem preservadas como histórico; os itens históricos não são reescritos.
 
-NOVO NA V1.2.11
-Na própria Venda atual, escolha uma mesa/comanda no campo Destino do pedido e use Enviar pedido para mesa/comanda. Se deixar Venda normal — sem mesa, o fluxo de pagamento continua igual ao de uma venda comum. O envio para mesa não finaliza a cobrança nem baixa o estoque; o estoque é atualizado no fechamento da conta.
+CÓDIGOS PADRONIZADOS (nesta ordem):
+1. Super Cremoso - Leite Trufado: SUPC-01
+2. Super Cremoso - Napolitano: SUPC-02
+3. Super Cremoso - Bombom de Doce de Leite: SUPC-03
+4. Picolé Pistache: PIC-ESP-04
+5. Batidinha de Açaí: BDA-01
 
+A migração identifica os produtos pelos IDs estáveis do catálogo, atualiza os códigos no banco local existente e salva a alteração sem recriar o cadastro nem alterar vendas/comandas históricas.
 
-NOVO NA VERSÃO 1.2.12
-- Botão “Imprimir comanda” em cada mesa/comanda aberta.
-- Impressão em formato compacto para impressora térmica de 58 mm, com cliente, atendente, itens, quantidades e total.
-- A impressão é apenas para conferência; o fechamento e o pagamento continuam sendo feitos pelo caixa.
-
-
-Versão 1.2.14 — adicionada a ação “Cancelar abertura” para mesa/comanda aberta por engano. O cancelamento pede confirmação, retira o atendimento da lista de abertos e não gera venda nem baixa de estoque.
-
-
-VERSAO 1.2.15
-- Catalogo completo incorporado ao index.html, organizado por categorias.
-- Para editar produtos, procure no index.html pelo bloco <script id="catalogo-produtos">.
-- Ajustes de contraste e legibilidade no modo escuro.
+IMPORTANTE:
+1. Faça backup completo do sistema e dos dados antes de atualizar.
+2. Substitua os arquivos correspondentes, mantendo a estrutura de pastas.
+3. Não altere a chave localStorage devkayko_sorveteria_v1.
+4. As imagens e demais módulos incluídos no pacote são mantidos.
